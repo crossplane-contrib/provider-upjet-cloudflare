@@ -40,3 +40,7 @@ make build
 
 For filing bugs, suggesting improvements, or requesting new features, please
 open an [issue](https://github.com/crossplane-contrib/provider-upjet-cloudflare/issues).
+
+## License
+
+The provider is released under the [the Apache 2.0 license](LICENSE) with [notice](NOTICE).
