@@ -5,22 +5,29 @@ on:
     inputs:
       version:
         description: "Version string to use while publishing the package (e.g. v1.0.0-alpha.1)"
-        default: ''
-        required: false
+        required: true
       go-version:
         description: 'Go version to use if building needs to be done'
         default: '1.26'
         required: false
 
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+  attestations: write
+
 jobs:
   publish-provider-package:
-    uses: crossplane-contrib/provider-workflows/.github/workflows/publish-provider.yml@451c4dc6ad3691b0a702a997a0ac24e8bbc8bbaa # main
+    uses: crossplane-contrib/provider-workflows/.github/workflows/publish-provider-non-family.yml@d8bb2978c8987635b2fddb5bd9c2868bd14117b0 # main
     with:
       repository: provider-upjet-cloudflare
       version: ${{ github.event.inputs.version }}
       go-version: ${{ github.event.inputs.go-version }}
+      mirror: true
       cleanup-disk: true
+      registry_org: crossplane-contrib
     secrets:
       GHCR_PAT: ${{ secrets.GITHUB_TOKEN }}
-      XPKG_MIRROR_TOKEN: ${{ secrets.XPKG_MIRROR_TOKEN }}
-      XPKG_MIRROR_ACCESS_ID: ${{ secrets.XPKG_MIRROR_ACCESS_ID }}
+      XPKG_MIRROR_TOKEN: ${{ secrets.XPKG_TOKEN }}
+      XPKG_MIRROR_ACCESS_ID: ${{ secrets.XPKG_ACCESS_ID }}
